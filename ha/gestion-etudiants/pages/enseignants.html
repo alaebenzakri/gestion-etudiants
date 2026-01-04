@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Enseignants</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/rtl.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span data-i18n="app.title">Gestion Étudiants</span>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <div class="language-dropdown">
+                <button class="lang-btn-nav" id="langDropdownBtn">
+                    <i class="fas fa-globe"></i>
+                    <span id="currentLang">FR</span>
+                </button>
+                <div class="dropdown-content" id="langDropdown">
+                    <a href="#" onclick="changeLanguage('fr')">🇫🇷 Français</a>
+                    <a href="#" onclick="changeLanguage('en')">🇬🇧 English</a>
+                    <a href="#" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
+                </div>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span data-i18n="navbar.logout">Déconnexion</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <ul class="menu">
+                <li class="menu-item"><a href="../dashboard.html"><i class="fas fa-chart-line"></i><span data-i18n="menu.dashboard">Dashboard</span></a></li>
+                <li class="menu-item"><a href="etudiants.html"><i class="fas fa-user-graduate"></i><span data-i18n="menu.students">Étudiants</span></a></li>
+                <li class="menu-item"><a href="classes.html"><i class="fas fa-chalkboard"></i><span data-i18n="menu.classes">Classes</span></a></li>
+                <li class="menu-item"><a href="filieres.html"><i class="fas fa-book"></i><span data-i18n="menu.majors">Filières</span></a></li>
+                <li class="menu-item active"><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i><span data-i18n="menu.teachers">Enseignants</span></a></li>
+                <li class="menu-item"><a href="inscriptions.html"><i class="fas fa-clipboard-list"></i><span data-i18n="menu.enrollments">Inscriptions</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="page-header">
+                <h1><i class="fas fa-chalkboard-teacher"></i> <span data-i18n="teachers.title">Gestion des Enseignants</span></h1>
+                <button class="btn btn-primary" data-permission="create" onclick="openCreateModal()">
+                    <i class="fas fa-plus"></i> <span data-i18n="teachers.addNew">Ajouter un enseignant</span>
+                </button>
+            </div>
+
+            <div class="table-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" data-i18n-placeholder="teachers.search" placeholder="Rechercher...">
+                </div>
+                <div class="filters">
+                    <select id="departementFilter" onchange="filterTable()">
+                        <option value="" data-i18n="teachers.allDepartments">Tous les départements</option>
+                    </select>
+                    <select id="pageSize" onchange="changePageSize()">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportToCSV()">
+                        <i class="fas fa-download"></i> <span data-i18n="teachers.exportCSV">Export CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="enseignantsTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('id')">ID <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('nom')"><span data-i18n="teachers.lastName">Nom</span> <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('prenom')"><span data-i18n="teachers.firstName">Prénom</span> <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('email')">Email <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('departement')"><span data-i18n="teachers.department">Département</span> <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('specialite')"><span data-i18n="teachers.specialty">Spécialité</span> <i class="fas fa-sort"></i></th>
+                            <th data-i18n="teachers.actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enseignantsTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+
+    <div id="enseignantModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" data-i18n="teachers.addNew">Ajouter un enseignant</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="enseignantForm">
+                <input type="hidden" id="enseignantId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom" data-i18n="teachers.lastName">Nom *</label>
+                        <input type="text" id="nom" required>
+                        <span class="error-message" id="nomError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom" data-i18n="teachers.firstName">Prénom *</label>
+                        <input type="text" id="prenom" required>
+                        <span class="error-message" id="prenomError"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone" data-i18n="teachers.phone">Téléphone</label>
+                        <input type="tel" id="telephone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departement" data-i18n="teachers.department">Département *</label>
+                        <input type="text" id="departement" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialite" data-i18n="teachers.specialty">Spécialité *</label>
+                        <input type="text" id="specialite" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="grade" data-i18n="teachers.grade">Grade</label>
+                        <select id="grade">
+                            <option value="">-- Sélectionner --</option>
+                            <option value="Professeur">Professeur</option>
+                            <option value="Maître de conférences">Maître de conférences</option>
+                            <option value="Maître assistant">Maître assistant</option>
+                            <option value="Assistant">Assistant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dateRecrutement" data-i18n="teachers.hireDate">Date de recrutement</label>
+                        <input type="date" id="dateRecrutement">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()" data-i18n="common.cancel">Annuler</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <span data-i18n="common.save">Enregistrer</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/utils.js"></script>
+    <script src="../js/core/router.js"></script>
+    <script src="../js/core/reset.js"></script>
+    <script src="../js/auth/roles.js"></script>
+    <script src="../js/i18n/fr.js"></script>
+    <script src="../js/i18n/en.js"></script>
+    <script src="../js/i18n/ar.js"></script>
+    <script src="../js/i18n/i18n.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/entities/enseignants.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestion Étudiants</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span data-i18n="app.title">Gestion Étudiants</span>
+            </div>
+        </div>
+        
+        <div class="navbar-right">
+            <!-- Language selector -->
+            <div class="language-dropdown">
+                <button class="lang-btn-nav" id="langDropdownBtn">
+                    <i class="fas fa-globe"></i>
+                    <span id="currentLang">FR</span>
+                </button>
+                <div class="dropdown-content" id="langDropdown">
+                    <a href="#" onclick="changeLanguage('fr')">🇫🇷 Français</a>
+                    <a href="#" onclick="changeLanguage('en')">🇬🇧 English</a>
+                    <a href="#" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
+                </div>
+            </div>
+            
+            <!-- User info -->
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+                <span class="user-role" id="userRole"></span>
+            </div>
+            
+            <!-- Logout -->
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span data-i18n="navbar.logout">Déconnexion</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <ul class="menu">
+                <li class="menu-item active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span data-i18n="menu.dashboard">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/etudiants.html">
+                        <i class="fas fa-user-graduate"></i>
+                        <span data-i18n="menu.students">Étudiants</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/classes.html">
+                        <i class="fas fa-chalkboard"></i>
+                        <span data-i18n="menu.classes">Classes</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/filieres.html">
+                        <i class="fas fa-book"></i>
+                        <span data-i18n="menu.majors">Filières</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/enseignants.html">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span data-i18n="menu.teachers">Enseignants</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/inscriptions.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span data-i18n="menu.enrollments">Inscriptions</span>
+                    </a>
+                </li>
+                <li class="menu-divider"></li>
+                <li class="menu-item">
+                    <a href="#" onclick="resetData()">
+                        <i class="fas fa-redo"></i>
+                        <span data-i18n="menu.resetData">Réinitialiser</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="page-header">
+                <h1 data-i18n="dashboard.title">Tableau de Bord</h1>
+                <p data-i18n="dashboard.subtitle">Vue d'ensemble des statistiques</p>
+            </div>
+
+            <!-- Filtres -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label data-i18n="dashboard.period">Période :</label>
+                    <select id="periodFilter" onchange="applyFilters()">
+                        <option value="day" data-i18n="dashboard.day">Aujourd'hui</option>
+                        <option value="week" data-i18n="dashboard.week">Cette semaine</option>
+                        <option value="month" selected data-i18n="dashboard.month">Ce mois</option>
+                        <option value="year" data-i18n="dashboard.year">Cette année</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label data-i18n="dashboard.filterBy">Filtrer par :</label>
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="all" data-i18n="dashboard.all">Tous</option>
+                        <option value="filiere" data-i18n="dashboard.byMajor">Par Filière</option>
+                        <option value="classe" data-i18n="dashboard.byClass">Par Classe</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid" id="kpiGrid">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 data-i18n="dashboard.studentsByMajor">Étudiants par Filière</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 data-i18n="dashboard.enrollmentsTrend">Évolution des Inscriptions</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 data-i18n="dashboard.teachersByDepartment">Enseignants par Département</h3>
+                    <canvas id="donutChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 data-i18n="dashboard.classesByLevel">Classes par Niveau</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+                
+                <div class="chart-card chart-full-width">
+                    <h3 data-i18n="dashboard.monthlyComparison">Comparaison Mensuelle</h3>
+                    <canvas id="areaChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/core/reset.js"></script>
+    <script src="js/auth/roles.js"></script>
+    <script src="js/i18n/fr.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/i18n/ar.js"></script>
+    <script src="js/i18n/i18n.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard/kpi.js"></script>
+    <script src="js/dashboard/charts.js"></script>
+    <script src="js/dashboard/filters.js"></script>
+</body>
+</html>

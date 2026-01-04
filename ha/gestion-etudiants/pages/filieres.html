@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Filières</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/rtl.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span data-i18n="app.title">Gestion Étudiants</span>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <div class="language-dropdown">
+                <button class="lang-btn-nav" id="langDropdownBtn">
+                    <i class="fas fa-globe"></i>
+                    <span id="currentLang">FR</span>
+                </button>
+                <div class="dropdown-content" id="langDropdown">
+                    <a href="#" onclick="changeLanguage('fr')">🇫🇷 Français</a>
+                    <a href="#" onclick="changeLanguage('en')">🇬🇧 English</a>
+                    <a href="#" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
+                </div>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span data-i18n="navbar.logout">Déconnexion</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <ul class="menu">
+                <li class="menu-item"><a href="../dashboard.html"><i class="fas fa-chart-line"></i><span data-i18n="menu.dashboard">Dashboard</span></a></li>
+                <li class="menu-item"><a href="etudiants.html"><i class="fas fa-user-graduate"></i><span data-i18n="menu.students">Étudiants</span></a></li>
+                <li class="menu-item"><a href="classes.html"><i class="fas fa-chalkboard"></i><span data-i18n="menu.classes">Classes</span></a></li>
+                <li class="menu-item active"><a href="filieres.html"><i class="fas fa-book"></i><span data-i18n="menu.majors">Filières</span></a></li>
+                <li class="menu-item"><a href="enseignants.html"><i class="fas fa-chalkboard-teacher"></i><span data-i18n="menu.teachers">Enseignants</span></a></li>
+                <li class="menu-item"><a href="inscriptions.html"><i class="fas fa-clipboard-list"></i><span data-i18n="menu.enrollments">Inscriptions</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="page-header">
+                <h1><i class="fas fa-book"></i> <span data-i18n="majors.title">Gestion des Filières</span></h1>
+                <button class="btn btn-primary" data-permission="create" onclick="openCreateModal()">
+                    <i class="fas fa-plus"></i> <span data-i18n="majors.addNew">Ajouter une filière</span>
+                </button>
+            </div>
+
+            <div class="table-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" data-i18n-placeholder="majors.search" placeholder="Rechercher...">
+                </div>
+                <div class="filters">
+                    <select id="pageSize" onchange="changePageSize()">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportToCSV()">
+                        <i class="fas fa-download"></i> <span data-i18n="majors.exportCSV">Export CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="filieresTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('id')">ID <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('nom')"><span data-i18n="majors.name">Nom</span> <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('code')"><span data-i18n="majors.code">Code</span> <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('departement')"><span data-i18n="majors.department">Département</span> <i class="fas fa-sort"></i></th>
+                            <th onclick="sortTable('duree')"><span data-i18n="majors.duration">Durée (années)</span> <i class="fas fa-sort"></i></th>
+                            <th data-i18n="majors.actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filieresTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+
+    <div id="filiereModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" data-i18n="majors.addNew">Ajouter une filière</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="filiereForm">
+                <input type="hidden" id="filiereId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom" data-i18n="majors.name">Nom de la filière *</label>
+                        <input type="text" id="nom" required>
+                        <span class="error-message" id="nomError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="code" data-i18n="majors.code">Code *</label>
+                        <input type="text" id="code" required>
+                        <span class="error-message" id="codeError"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departement" data-i18n="majors.department">Département *</label>
+                        <input type="text" id="departement" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duree" data-i18n="majors.duration">Durée (années) *</label>
+                        <input type="number" id="duree" min="1" max="10" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description" data-i18n="majors.description">Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()" data-i18n="common.cancel">Annuler</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <span data-i18n="common.save">Enregistrer</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/core/storage.js"></script>
+    <script src="../js/core/utils.js"></script>
+    <script src="../js/core/router.js"></script>
+    <script src="../js/core/reset.js"></script>
+    <script src="../js/auth/roles.js"></script>
+    <script src="../js/i18n/fr.js"></script>
+    <script src="../js/i18n/en.js"></script>
+    <script src="../js/i18n/ar.js"></script>
+    <script src="../js/i18n/i18n.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/entities/filieres.js"></script>
+</body>
+</html>

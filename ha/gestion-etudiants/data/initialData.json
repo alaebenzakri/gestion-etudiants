@@ -1,0 +1,52 @@
+{
+  "filieres": [
+    { "id": 1, "nom": "Informatique", "code": "INFO", "departement": "Sciences", "duree": 3, "description": "Licence en Informatique et développement logiciel" },
+    { "id": 2, "nom": "Mathématiques", "code": "MATH", "departement": "Sciences", "duree": 3, "description": "Licence en Mathématiques Appliquées" },
+    { "id": 3, "nom": "Physique", "code": "PHYS", "departement": "Sciences", "duree": 3, "description": "Licence en Physique" },
+    { "id": 4, "nom": "Chimie", "code": "CHIM", "departement": "Sciences", "duree": 3, "description": "Licence en Chimie" },
+    { "id": 5, "nom": "Biologie", "code": "BIO", "departement": "Sciences", "duree": 3, "description": "Licence en Biologie" }
+  ],
+  
+  "classes": [
+    { "id": 1, "nom": "INFO-L1-A", "niveau": "1", "filiereId": 1, "filiere": "Informatique", "capacite": 30, "effectif": 25, "salle": "A101" },
+    { "id": 2, "nom": "INFO-L1-B", "niveau": "1", "filiereId": 1, "filiere": "Informatique", "capacite": 30, "effectif": 28, "salle": "A102" },
+    { "id": 3, "nom": "INFO-L2-A", "niveau": "2", "filiereId": 1, "filiere": "Informatique", "capacite": 30, "effectif": 22, "salle": "A201" },
+    { "id": 4, "nom": "MATH-L1-A", "niveau": "1", "filiereId": 2, "filiere": "Mathématiques", "capacite": 25, "effectif": 20, "salle": "B101" },
+    { "id": 5, "nom": "MATH-L2-A", "niveau": "2", "filiereId": 2, "filiere": "Mathématiques", "capacite": 25, "effectif": 18, "salle": "B201" },
+    { "id": 6, "nom": "PHYS-L1-A", "niveau": "1", "filiereId": 3, "filiere": "Physique", "capacite": 25, "effectif": 15, "salle": "C101" }
+  ],
+  
+  "enseignants": [
+    { "id": 1, "nom": "Moussammi", "prenom": "Nouhaila", "email": "n.moussammi@universite.ma", "telephone": "0612345678", "departement": "Informatique", "specialite": "Programmation Web", "grade": "Professeur", "dateRecrutement": "2020-09-01" },
+    { "id": 2, "nom": "Alami", "prenom": "Hassan", "email": "h.alami@universite.ma", "telephone": "0612345679", "departement": "Mathématiques", "specialite": "Algèbre", "grade": "Maître de conférences", "dateRecrutement": "2019-09-01" },
+    { "id": 3, "nom": "Benjelloun", "prenom": "Fatima", "email": "f.benjelloun@universite.ma", "telephone": "0612345680", "departement": "Physique", "specialite": "Mécanique Quantique", "grade": "Professeur", "dateRecrutement": "2018-09-01" },
+    { "id": 4, "nom": "Idrissi", "prenom": "Mohamed", "email": "m.idrissi@universite.ma", "telephone": "0612345681", "departement": "Informatique", "specialite": "Intelligence Artificielle", "grade": "Maître assistant", "dateRecrutement": "2021-09-01" },
+    { "id": 5, "nom": "Chakir", "prenom": "Amina", "email": "a.chakir@universite.ma", "telephone": "0612345682", "departement": "Mathématiques", "specialite": "Analyse", "grade": "Assistant", "dateRecrutement": "2023-09-01" }
+  ],
+  
+  "etudiants": [
+    { "id": 1, "nom": "BENNANI", "prenom": "Ahmed", "email": "ahmed.bennani@etudiant.ma", "telephone": "0712345678", "dateNaissance": "2003-05-15", "genre": "M", "filiereId": 1, "filiere": "Informatique", "classeId": 1, "classe": "INFO-L1-A", "adresse": "12 Rue Mohammed V, Rabat" },
+    { "id": 2, "nom": "TAZI", "prenom": "Fatima", "email": "fatima.tazi@etudiant.ma", "telephone": "0712345679", "dateNaissance": "2004-03-20", "genre": "F", "filiereId": 1, "filiere": "Informatique", "classeId": 1, "classe": "INFO-L1-A", "adresse": "45 Avenue Hassan II, Casablanca" },
+    { "id": 3, "nom": "EL AMRANI", "prenom": "Youssef", "email": "youssef.elamrani@etudiant.ma", "telephone": "0712345680", "dateNaissance": "2003-08-12", "genre": "M", "filiereId": 1, "filiere": "Informatique", "classeId": 1, "classe": "INFO-L1-A", "adresse": "78 Boulevard Zerktouni, Marrakech" },
+    { "id": 4, "nom": "LAZRAK", "prenom": "Salma", "email": "salma.lazrak@etudiant.ma", "telephone": "0712345681", "dateNaissance": "2004-01-25", "genre": "F", "filiereId": 1, "filiere": "Informatique", "classeId": 2, "classe": "INFO-L1-B", "adresse": "23 Rue de Fès, Rabat" },
+    { "id": 5, "nom": "RAMI", "prenom": "Karim", "email": "karim.rami@etudiant.ma", "telephone": "0712345682", "dateNaissance": "2002-11-30", "genre": "M", "filiereId": 1, "filiere": "Informatique", "classeId": 3, "classe": "INFO-L2-A", "adresse": "56 Avenue Mohamed VI, Tanger" },
+    { "id": 6, "nom": "OUAZZANI", "prenom": "Nadia", "email": "nadia.ouazzani@etudiant.ma", "telephone": "0712345683", "dateNaissance": "2002-07-18", "genre": "F", "filiereId": 1, "filiere": "Informatique", "classeId": 3, "classe": "INFO-L2-A", "adresse": "89 Rue Ibn Khaldoun, Fès" },
+    { "id": 7, "nom": "HAMDI", "prenom": "Omar", "email": "omar.hamdi@etudiant.ma", "telephone": "0712345684", "dateNaissance": "2003-12-05", "genre": "M", "filiereId": 2, "filiere": "Mathématiques", "classeId": 4, "classe": "MATH-L1-A", "adresse": "34 Boulevard Hassan II, Kenitra" },
+    { "id": 8, "nom": "BEKKALI", "prenom": "Imane", "email": "imane.bekkali@etudiant.ma", "telephone": "0712345685", "dateNaissance": "2004-04-22", "genre": "F", "filiereId": 2, "filiere": "Mathématiques", "classeId": 4, "classe": "MATH-L1-A", "adresse": "67 Rue Allal Ben Abdellah, Rabat" },
+    { "id": 9, "nom": "ZIANI", "prenom": "Mehdi", "email": "mehdi.ziani@etudiant.ma", "telephone": "0712345686", "dateNaissance": "2002-09-14", "genre": "M", "filiereId": 2, "filiere": "Mathématiques", "classeId": 5, "classe": "MATH-L2-A", "adresse": "12 Avenue des FAR, Agadir" },
+    { "id": 10, "nom": "ALAOUI", "prenom": "Zineb", "email": "zineb.alaoui@etudiant.ma", "telephone": "0712345687", "dateNaissance": "2003-06-28", "genre": "F", "filiereId": 3, "filiere": "Physique", "classeId": 6, "classe": "PHYS-L1-A", "adresse": "45 Rue Mohammed V, Oujda" }
+  ],
+  
+  "inscriptions": [
+    { "id": 1, "etudiantId": 1, "etudiant": "Ahmed BENNANI", "filiereId": 1, "filiere": "Informatique", "classeId": 1, "classe": "INFO-L1-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-01", "statut": "En cours" },
+    { "id": 2, "etudiantId": 2, "etudiant": "Fatima TAZI", "filiereId": 1, "filiere": "Informatique", "classeId": 1, "classe": "INFO-L1-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-01", "statut": "En cours" },
+    { "id": 3, "etudiantId": 3, "etudiant": "Youssef EL AMRANI", "filiereId": 1, "filiere": "Informatique", "classeId": 1, "classe": "INFO-L1-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-02", "statut": "En cours" },
+    { "id": 4, "etudiantId": 4, "etudiant": "Salma LAZRAK", "filiereId": 1, "filiere": "Informatique", "classeId": 2, "classe": "INFO-L1-B", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-01", "statut": "En cours" },
+    { "id": 5, "etudiantId": 5, "etudiant": "Karim RAMI", "filiereId": 1, "filiere": "Informatique", "classeId": 3, "classe": "INFO-L2-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-01", "statut": "En cours" },
+    { "id": 6, "etudiantId": 6, "etudiant": "Nadia OUAZZANI", "filiereId": 1, "filiere": "Informatique", "classeId": 3, "classe": "INFO-L2-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-01", "statut": "En cours" },
+    { "id": 7, "etudiantId": 7, "etudiant": "Omar HAMDI", "filiereId": 2, "filiere": "Mathématiques", "classeId": 4, "classe": "MATH-L1-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-03", "statut": "En cours" },
+    { "id": 8, "etudiantId": 8, "etudiant": "Imane BEKKALI", "filiereId": 2, "filiere": "Mathématiques", "classeId": 4, "classe": "MATH-L1-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-03", "statut": "En cours" },
+    { "id": 9, "etudiantId": 9, "etudiant": "Mehdi ZIANI", "filiereId": 2, "filiere": "Mathématiques", "classeId": 5, "classe": "MATH-L2-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-01", "statut": "En cours" },
+    { "id": 10, "etudiantId": 10, "etudiant": "Zineb ALAOUI", "filiereId": 3, "filiere": "Physique", "classeId": 6, "classe": "PHYS-L1-A", "anneeUniversitaire": "2025-2026", "dateInscription": "2025-09-02", "statut": "En cours" }
+  ]
+}

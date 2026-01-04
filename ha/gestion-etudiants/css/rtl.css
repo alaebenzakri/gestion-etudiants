@@ -1,0 +1,316 @@
+/* ========================================
+   RTL SUPPORT FOR ARABIC
+======================================== */
+
+[dir="rtl"] {
+    direction: rtl;
+}
+
+/* Typography */
+[dir="rtl"] body {
+    font-family: 'Arial', 'Tahoma', sans-serif;
+}
+
+/* Navbar */
+[dir="rtl"] .navbar {
+    direction: rtl;
+}
+
+[dir="rtl"] .navbar-left {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+[dir="rtl"] .navbar-right {
+    margin-right: 0;
+    margin-left: auto;
+}
+
+[dir="rtl"] .navbar-brand i {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+[dir="rtl"] .user-info i {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+[dir="rtl"] .user-role {
+    margin-right: 8px;
+    margin-left: 0;
+}
+
+[dir="rtl"] .btn-logout i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* Language Dropdown */
+[dir="rtl"] .language-dropdown {
+    direction: rtl;
+}
+
+[dir="rtl"] .dropdown-content {
+    left: 0;
+    right: auto;
+}
+
+[dir="rtl"] .lang-btn-nav i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* Sidebar */
+[dir="rtl"] .sidebar {
+    border-left: 1px solid var(--border-color);
+    border-right: none;
+}
+
+[dir="rtl"] .menu-item.active a {
+    border-left: 3px solid var(--primary-color);
+    border-right: none;
+}
+
+[dir="rtl"] .menu-item a i {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+/* Main Container */
+[dir="rtl"] .main-container {
+    direction: rtl;
+}
+
+/* Page Header */
+[dir="rtl"] .page-header h1 i {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+/* Search Bar */
+[dir="rtl"] .search-bar i {
+    left: auto;
+    right: 15px;
+}
+
+[dir="rtl"] .search-bar input {
+    padding: 12px 45px 12px 12px;
+}
+
+/* Table */
+[dir="rtl"] .data-table {
+    direction: rtl;
+}
+
+[dir="rtl"] .data-table th,
+[dir="rtl"] .data-table td {
+    text-align: right;
+}
+
+[dir="rtl"] .data-table th i {
+    margin-right: 8px;
+    margin-left: 0;
+}
+
+/* Buttons */
+[dir="rtl"] .btn i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+[dir="rtl"] .btn-action {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* Form */
+[dir="rtl"] .form-group label i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+[dir="rtl"] .toggle-password {
+    left: 12px;
+    right: auto;
+}
+
+/* Modal */
+[dir="rtl"] .modal-header {
+    direction: rtl;
+}
+
+[dir="rtl"] .modal-footer {
+    direction: rtl;
+}
+
+/* KPI Cards */
+[dir="rtl"] .kpi-card {
+    border-right: 4px solid var(--primary-color);
+    border-left: none;
+}
+
+[dir="rtl"] .kpi-card::before {
+    right: auto;
+    left: 0;
+    transform: translate(-30%, -30%);
+}
+
+[dir="rtl"] .kpi-header {
+    direction: rtl;
+}
+
+[dir="rtl"] .kpi-trend i {
+    margin-right: 4px;
+    margin-left: 0;
+}
+
+/* Charts */
+[dir="rtl"] .chart-card {
+    direction: rtl;
+}
+
+[dir="rtl"] .legend-item {
+    direction: rtl;
+}
+
+[dir="rtl"] .legend-color {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* Action Cards */
+[dir="rtl"] .action-card {
+    direction: rtl;
+}
+
+[dir="rtl"] .action-icon {
+    margin-left: 16px;
+    margin-right: 0;
+}
+
+/* Details */
+[dir="rtl"] .detail-row {
+    direction: rtl;
+}
+
+[dir="rtl"] .detail-label {
+    text-align: right;
+}
+
+[dir="rtl"] .detail-value {
+    text-align: left;
+}
+
+/* Alert */
+[dir="rtl"] .alert {
+    direction: rtl;
+}
+
+[dir="rtl"] .alert i {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+/* Pagination */
+[dir="rtl"] .pagination {
+    direction: rtl;
+}
+
+/* Filters */
+[dir="rtl"] .filters-bar {
+    direction: rtl;
+}
+
+[dir="rtl"] .filter-group {
+    direction: rtl;
+}
+
+[dir="rtl"] .filter-group label {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* Login Page */
+[dir="rtl"] .login-page {
+    direction: rtl;
+}
+
+[dir="rtl"] .login-box {
+    direction: rtl;
+}
+
+[dir="rtl"] .language-selector {
+    direction: rtl;
+}
+
+/* Mobile RTL Adjustments */
+@media (max-width: 767px) {
+    [dir="rtl"] .sidebar {
+        left: auto;
+        right: -100%;
+    }
+    
+    [dir="rtl"] .sidebar.active {
+        left: auto;
+        right: 0;
+    }
+}
+
+/* Text Alignment */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+    text-align: right;
+}
+
+[dir="rtl"] p {
+    text-align: right;
+}
+
+/* Badge RTL */
+[dir="rtl"] .badge {
+    direction: rtl;
+}
+
+/* Stats RTL */
+[dir="rtl"] .stats-summary {
+    direction: rtl;
+}
+
+[dir="rtl"] .stat-item {
+    direction: rtl;
+}
+
+/* Progress Bar RTL */
+[dir="rtl"] .progress-bar {
+    direction: ltr; /* Progress bars work better LTR */
+}
+
+/* Dropdown RTL */
+[dir="rtl"] .dropdown-content {
+    text-align: right;
+}
+
+/* Form Row RTL */
+[dir="rtl"] .form-row {
+    direction: rtl;
+}
+
+/* Table Actions RTL */
+[dir="rtl"] .table-controls {
+    direction: rtl;
+}
+
+/* Empty State RTL */
+[dir="rtl"] .empty-state {
+    direction: rtl;
+}
+
+/* Loading Spinner RTL */
+[dir="rtl"] .loading-spinner {
+    direction: ltr; /* Spinners work better LTR */
+}

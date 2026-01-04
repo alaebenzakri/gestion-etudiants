@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Boutons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #10b981;
+            color: white;
+        }
+        .error {
+            background: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test des Fonctionnalités</h1>
+    
+    <div class="test-section">
+        <h2>1. Test Storage</h2>
+        <button onclick="testStorage()">Tester Storage</button>
+        <div id="storageResult" class="status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Utils</h2>
+        <button onclick="testUtils()">Tester Utils</button>
+        <div id="utilsResult" class="status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Traductions</h2>
+        <button onclick="testTranslations()">Tester Traductions</button>
+        <div id="translationsResult" class="status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Test Login</h2>
+        <button onclick="testLogin()">Tester Authentification</button>
+        <div id="loginResult" class="status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Aller à l'application</h2>
+        <button onclick="window.location.href='index.html'">Ouvrir Page de Login</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/i18n/fr.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/i18n/ar.js"></script>
+    <script src="js/i18n/i18n.js"></script>
+    
+    <script>
+        function testStorage() {
+            const result = document.getElementById('storageResult');
+            try {
+                // Test d'écriture
+                Storage.setAll('test', [{id: 1, name: 'Test'}]);
+                
+                // Test de lecture
+                const data = Storage.getAll('test');
+                
+                if (data.length === 1 && data[0].name === 'Test') {
+                    result.textContent = '✅ Storage fonctionne correctement!';
+                    result.className = 'status success';
+                } else {
+                    result.textContent = '❌ Storage ne retourne pas les bonnes données';
+                    result.className = 'status error';
+                }
+                
+                // Nettoyer
+                Storage.clear('test');
+            } catch (error) {
+                result.textContent = '❌ Erreur Storage: ' + error.message;
+                result.className = 'status error';
+            }
+        }
+
+        function testUtils() {
+            const result = document.getElementById('utilsResult');
+            try {
+                // Test validation email
+                const isValid = Utils.isValidEmail('test@example.com');
+                const isInvalid = !Utils.isValidEmail('invalid-email');
+                
+                if (isValid && isInvalid) {
+                    result.textContent = '✅ Utils fonctionne correctement!';
+                    result.className = 'status success';
+                    
+                    // Test notification
+                    Utils.showNotification('Test réussi!', 'success');
+                } else {
+                    result.textContent = '❌ Utils validation email ne fonctionne pas';
+                    result.className = 'status error';
+                }
+            } catch (error) {
+                result.textContent = '❌ Erreur Utils: ' + error.message;
+                result.className = 'status error';
+            }
+        }
+
+        function testTranslations() {
+            const result = document.getElementById('translationsResult');
+            try {
+                const translation = getCurrentTranslation('login.title', 'Défaut');
+                
+                if (translation && translation !== 'Défaut') {
+                    result.textContent = '✅ Traductions fonctionnent! (' + translation + ')';
+                    result.className = 'status success';
+                } else {
+                    result.textContent = '❌ Traductions non disponibles';
+                    result.className = 'status error';
+                }
+            } catch (error) {
+                result.textContent = '❌ Erreur Traductions: ' + error.message;
+                result.className = 'status error';
+            }
+        }
+
+        function testLogin() {
+            const result = document.getElementById('loginResult');
+            try {
+                // Initialiser les utilisateurs
+                const users = [{
+                    id: 1,
+                    email: 'admin@app.com',
+                    password: 'admin123',
+                    name: 'Admin',
+                    role: 'admin'
+                }];
+                
+                Storage.setAll('users', users);
+                
+                // Vérifier
+                const savedUsers = Storage.getAll('users');
+                
+                if (savedUsers.length === 1 && savedUsers[0].email === 'admin@app.com') {
+                    result.textContent = '✅ Système de login prêt! Utilisez admin@app.com / admin123';
+                    result.className = 'status success';
+                } else {
+                    result.textContent = '❌ Problème avec les utilisateurs';
+                    result.className = 'status error';
+                }
+            } catch (error) {
+                result.textContent = '❌ Erreur Login: ' + error.message;
+                result.className = 'status error';
+            }
+        }
+
+        // Test automatique au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('🧪 Page de test chargée');
+            console.log('Storage disponible:', typeof Storage !== 'undefined');
+            console.log('Utils disponible:', typeof Utils !== 'undefined');
+            console.log('getCurrentTranslation disponible:', typeof getCurrentTranslation !== 'undefined');
+        });
+    </script>
+</body>
+</html>

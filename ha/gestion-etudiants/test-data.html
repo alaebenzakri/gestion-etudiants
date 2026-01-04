@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test et Réinitialisation des Données</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4f46e5;
+            padding-bottom: 10px;
+        }
+        .btn {
+            background: #4f46e5;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            background: #4338ca;
+        }
+        .btn-danger {
+            background: #ef4444;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .success {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .error {
+            color: #ef4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Test et Réinitialisation des Données</h1>
+        <p>Utilisez cette page pour diagnostiquer et réinitialiser les données de l'application.</p>
+        
+        <div>
+            <button class="btn" onclick="checkData()">📊 Vérifier les Données</button>
+            <button class="btn btn-danger" onclick="resetAllData()">🗑️ Réinitialiser Toutes les Données</button>
+            <button class="btn" onclick="location.href='index.html'">🏠 Retour à l'Accueil</button>
+        </div>
+        
+        <div id="output"></div>
+    </div>
+
+    <script src="js/core/storage.js"></script>
+    <script>
+        function checkData() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<strong>📊 Vérification des données...</strong>\n\n';
+            
+            const entities = ['etudiants', 'filieres', 'classes', 'enseignants', 'inscriptions'];
+            
+            entities.forEach(entity => {
+                const data = Storage.getAll(entity);
+                output.innerHTML += `<strong>${entity}:</strong> ${data.length} enregistrement(s)\n`;
+                if (data.length > 0) {
+                    output.innerHTML += `Premier élément: ${JSON.stringify(data[0], null, 2)}\n\n`;
+                }
+            });
+            
+            const users = localStorage.getItem('users');
+            output.innerHTML += `<strong>users:</strong> ${users ? 'Présent' : 'Absent'}\n`;
+            
+            if (users) {
+                const parsedUsers = JSON.parse(users);
+                output.innerHTML += `Nombre d'utilisateurs: ${parsedUsers.length}\n`;
+            }
+        }
+        
+        function resetAllData() {
+            if (!confirm('⚠️ Voulez-vous vraiment réinitialiser TOUTES les données?\nCeci supprimera toutes les données existantes.')) {
+                return;
+            }
+            
+            const output = document.getElementById('output');
+            output.innerHTML = '<strong class="success">🔄 Réinitialisation en cours...</strong>\n\n';
+            
+            // Supprimer toutes les données
+            localStorage.clear();
+            output.innerHTML += '✅ LocalStorage vidé\n';
+            
+            // Créer les filières
+            const filieres = [
+                { id: 1, nom: "Informatique", code: "INFO", departement: "Sciences", duree: 3, description: "Licence en Informatique" },
+                { id: 2, nom: "Mathématiques", code: "MATH", departement: "Sciences", duree: 3, description: "Licence en Mathématiques" },
+                { id: 3, nom: "Physique", code: "PHYS", departement: "Sciences", duree: 3, description: "Licence en Physique" }
+            ];
+            Storage.setAll('filieres', filieres);
+            output.innerHTML += `✅ ${filieres.length} filières créées\n`;
+            
+            // Créer les classes
+            const classes = [
+                { id: 1, nom: 'INFO-L1-A', niveau: '1', filiereId: 1, filiere: 'Informatique', capacite: 30, effectif: 0, salle: 'A101' },
+                { id: 2, nom: 'INFO-L2-A', niveau: '2', filiereId: 1, filiere: 'Informatique', capacite: 30, effectif: 0, salle: 'A102' },
+                { id: 3, nom: 'MATH-L1-A', niveau: '1', filiereId: 2, filiere: 'Mathématiques', capacite: 25, effectif: 0, salle: 'B101' },
+                { id: 4, nom: 'PHYS-L1-A', niveau: '1', filiereId: 3, filiere: 'Physique', capacite: 25, effectif: 0, salle: 'C101' }
+            ];
+            Storage.setAll('classes', classes);
+            output.innerHTML += `✅ ${classes.length} classes créées\n`;
+            
+            // Créer les enseignants
+            const enseignants = [
+                { id: 1, nom: 'Moussammi', prenom: 'Nouhaila', email: 'n.moussammi@universite.ma', telephone: '0612345678', departement: 'Informatique', specialite: 'Programmation Web', grade: 'Professeur', dateRecrutement: '2020-09-01' },
+                { id: 2, nom: 'Alami', prenom: 'Hassan', email: 'h.alami@universite.ma', telephone: '0612345679', departement: 'Mathématiques', specialite: 'Algèbre', grade: 'Maître de conférences', dateRecrutement: '2019-09-01' },
+                { id: 3, nom: 'Benjelloun', prenom: 'Fatima', email: 'f.benjelloun@universite.ma', telephone: '0612345680', departement: 'Physique', specialite: 'Mécanique Quantique', grade: 'Professeur', dateRecrutement: '2018-09-01' }
+            ];
+            Storage.setAll('enseignants', enseignants);
+            output.innerHTML += `✅ ${enseignants.length} enseignants créés\n`;
+            
+            // Créer les étudiants
+            const etudiants = [
+                { id: 1, nom: 'BENNANI', prenom: 'Ahmed', email: 'ahmed.bennani@etudiant.ma', telephone: '0712345678', dateNaissance: '2003-05-15', genre: 'M', filiereId: 1, filiere: 'Informatique', classeId: 1, classe: 'INFO-L1-A', adresse: '12 Rue Mohammed V, Rabat' },
+                { id: 2, nom: 'TAZI', prenom: 'Fatima', email: 'fatima.tazi@etudiant.ma', telephone: '0712345679', dateNaissance: '2004-03-20', genre: 'F', filiereId: 1, filiere: 'Informatique', classeId: 1, classe: 'INFO-L1-A', adresse: '45 Avenue Hassan II, Casablanca' },
+                { id: 3, nom: 'EL AMRANI', prenom: 'Youssef', email: 'youssef.elamrani@etudiant.ma', telephone: '0712345680', dateNaissance: '2003-08-12', genre: 'M', filiereId: 1, filiere: 'Informatique', classeId: 1, classe: 'INFO-L1-A', adresse: '78 Boulevard Zerktouni, Marrakech' },
+                { id: 4, nom: 'LAZRAK', prenom: 'Salma', email: 'salma.lazrak@etudiant.ma', telephone: '0712345681', dateNaissance: '2004-01-25', genre: 'F', filiereId: 1, filiere: 'Informatique', classeId: 2, classe: 'INFO-L2-A', adresse: '23 Rue de Fès, Rabat' },
+                { id: 5, nom: 'RAMI', prenom: 'Karim', email: 'karim.rami@etudiant.ma', telephone: '0712345682', dateNaissance: '2002-11-30', genre: 'M', filiereId: 2, filiere: 'Mathématiques', classeId: 3, classe: 'MATH-L1-A', adresse: '56 Avenue Mohamed VI, Tanger' }
+            ];
+            Storage.setAll('etudiants', etudiants);
+            output.innerHTML += `✅ ${etudiants.length} étudiants créés\n`;
+            
+            // Créer les inscriptions
+            const inscriptions = [
+                { id: 1, etudiantId: 1, etudiant: 'Ahmed BENNANI', filiereId: 1, filiere: 'Informatique', classeId: 1, classe: 'INFO-L1-A', anneeUniversitaire: '2025-2026', dateInscription: '2025-09-01', statut: 'En cours' },
+                { id: 2, etudiantId: 2, etudiant: 'Fatima TAZI', filiereId: 1, filiere: 'Informatique', classeId: 1, classe: 'INFO-L1-A', anneeUniversitaire: '2025-2026', dateInscription: '2025-09-01', statut: 'En cours' },
+                { id: 3, etudiantId: 3, etudiant: 'Youssef EL AMRANI', filiereId: 1, filiere: 'Informatique', classeId: 1, classe: 'INFO-L1-A', anneeUniversitaire: '2025-2026', dateInscription: '2025-09-02', statut: 'En cours' }
+            ];
+            Storage.setAll('inscriptions', inscriptions);
+            output.innerHTML += `✅ ${inscriptions.length} inscriptions créées\n`;
+            
+            // Créer les utilisateurs
+            const users = [
+                {
+                    id: 1,
+                    nom: 'Admin',
+                    prenom: 'System',
+                    email: 'admin@app.com',
+                    password: 'admin123',
+                    role: 'admin'
+                },
+                {
+                    id: 2,
+                    nom: 'User',
+                    prenom: 'Test',
+                    email: 'user@app.com',
+                    password: 'user123',
+                    role: 'user'
+                }
+            ];
+            localStorage.setItem('users', JSON.stringify(users));
+            output.innerHTML += `✅ ${users.length} utilisateurs créés\n`;
+            
+            output.innerHTML += '\n<strong class="success">🎉 Réinitialisation terminée avec succès!</strong>\n';
+            output.innerHTML += '\nVous pouvez maintenant:\n';
+            output.innerHTML += '1. Retourner à l\'accueil et vous connecter avec:\n';
+            output.innerHTML += '   - Admin: admin@app.com / admin123\n';
+            output.innerHTML += '   - User: user@app.com / user123\n';
+            output.innerHTML += '2. Tester l\'application avec les données par défaut\n';
+        }
+    </script>
+</body>
+</html>
